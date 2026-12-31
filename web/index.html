@@ -579,9 +579,57 @@
     .oss-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.015em; }
     .oss-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
 
+    /* Video Tour */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.5fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .video-card {
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    [data-theme="dark"] .video-card { border-color: var(--line); }
+    .video-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .video-head h3 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0b1324;
+    }
+    .video-frame.short {
+      aspect-ratio: 9 / 14;
+      max-height: 390px;
+      margin: 0 auto;
+    }
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .stage, .sec-band, .dev-grid { grid-template-columns: 1fr; }
+      .stage, .sec-band, .dev-grid, .video-grid { grid-template-columns: 1fr; }
       .bcard, .bcard.wide { grid-column: span 6; }
       .sec-band { padding: 30px 24px; }
       .dev-profile { flex-direction: column; align-items: flex-start; }
@@ -598,6 +646,7 @@
       </a>
       <nav class="nav-links">
         <a href="#tour">Product Tour</a>
+        <a href="#videos">Videos</a>
         <a href="#features">Features</a>
         <a href="#security">Security</a>
         <a href="#developer">Developer</a>
@@ -656,6 +705,54 @@
             <button class="btn btn-sm" id="s-prev" type="button">← Prev</button>
             <button class="btn btn-primary btn-sm" id="s-next" type="button">Next →</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Tour -->
+    <section class="sec" id="videos" style="padding-top:16px;">
+      <div class="sec-head">
+        <div class="eyebrow">Watch FocBuddy in Action</div>
+        <h2>Quick Overview &amp; Full 6-Minute Walkthrough</h2>
+        <p>See how FocBuddy replaces tab clutter with one encrypted workspace in under a minute—or dive into every feature.</p>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <div>
+            <div class="video-head">
+              <h3>Product Overview</h3>
+              <span class="badge">Short</span>
+            </div>
+            <p style="margin:6px 0 14px;font-size:14px;color:var(--muted);">A quick look at FocBuddy's daily flow.</p>
+          </div>
+          <div class="video-frame short">
+            <iframe
+              src="https://www.youtube.com/embed/bjbP735TbLM"
+              title="FocBuddy Product Overview Short"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <a class="more" href="https://youtube.com/shorts/bjbP735TbLM" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+
+        <div class="video-card">
+          <div>
+            <div class="video-head">
+              <h3>Detailed Walkthrough</h3>
+              <span class="badge">6 mins</span>
+            </div>
+            <p style="margin:6px 0 14px;font-size:14px;color:var(--muted);">End-to-end tour of GitHub &amp; Jira, Tasks &amp; Calendar, Markdown Notes, Streaming AI Chat, API Client, Dev Tools, and Security.</p>
+          </div>
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/9OWhscrxois"
+              title="FocBuddy Detailed Walkthrough"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <a class="more" href="https://youtu.be/9OWhscrxois" target="_blank" rel="noopener">Watch Full Walkthrough on YouTube →</a>
         </div>
       </div>
     </section>
