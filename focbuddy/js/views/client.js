@@ -1,5 +1,5 @@
 import { h, clear, copy, toast, debounce } from '../lib/dom.js';
-import { get, set, uid } from '../lib/store.js';
+import { get, set, uid, ensureHostPermission } from '../lib/store.js';
 import { icon, iconBtn, modal } from '../lib/ui.js';
 
 const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
@@ -340,6 +340,7 @@ export async function render(root) {
     paintRes();
     const t0 = performance.now();
     try {
+      await ensureHostPermission(r.url);
       const res = await fetch(r.url, { method: r.method, headers: r.headers, body: r.body, signal: ctl.signal });
       const buf = await res.arrayBuffer();
       const ms = Math.round(performance.now() - t0);

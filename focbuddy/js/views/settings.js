@@ -1,5 +1,5 @@
 import { h, clear, toast, download } from '../lib/dom.js';
-import { get, getSettings, saveSettings, uid, exportAll, importAll, remove } from '../lib/store.js';
+import { get, getSettings, saveSettings, uid, exportAll, importAll, remove, ensureHostPermission } from '../lib/store.js';
 import { DEFAULT_APPEARANCE, FONTS, BACKGROUNDS, ACCENT_PRESETS, readCached, applyAppearance, saveAppearance } from '../lib/appearance.js';
 import { saveSecret, loadSecret, hasSecret, deleteSecret } from '../lib/secrets.js';
 import { PRESETS, complete, listModels } from '../lib/llm.js';
@@ -146,6 +146,7 @@ export async function render(root) {
     const save = async () => {
       const c = await current();
       if (!c.name || !c.baseUrl) return toast('Name and Base URL are required', 'err');
+      try { await ensureHostPermission(c.baseUrl); } catch (e) { return toast(e.message, 'err'); }
       const { apiKey, ...rec } = c;
       const idx = s.providers.findIndex((x) => x.id === rec.id);
       if (idx >= 0) s.providers[idx] = rec; else s.providers.push(rec);
@@ -177,7 +178,9 @@ export async function render(root) {
           field('Model', h('div', { class: 'stack' },
             h('div', { class: 'row' }, model, models, h('button', { class: 'btn', onclick: async () => {
               try {
-                const list = await listModels(await current());
+                const p = await current();
+                await ensureHostPermission(p.baseUrl);
+                const list = await listModels(p);
                 clear(models).append(...list.map((m) => h('option', { value: m })));
                 clear(modelPick).append(h('option', { value: '' }, `Select from ${list.length} fetched models…`),
                   ...list.map((m) => h('option', { value: m, selected: m === model.value }, m)));
@@ -192,7 +195,7 @@ export async function render(root) {
             h('button', { class: 'btn', onclick: async () => {
               const c = await current();
               toast('Testing…');
-              try { const r = await complete(c, [{ role: 'user', content: 'Reply with the single word: pong' }]); toast(`Connected — ${r.slice(0, 60)}`); }
+              try { await ensureHostPermission(c.baseUrl); const r = await complete(c, [{ role: 'user', content: 'Reply with the single word: pong' }]); toast(`Connected — ${r.slice(0, 60)}`); }
               catch (e) { toast(e.message, 'err'); }
             } }, 'Test connection'),
             existing && defId !== p.id ? h('button', { class: 'btn', onclick: async () => { s.activeProvider = p.id; await saveSettings(s); toast('Default provider updated'); draw(); } }, 'Make default') : null,
@@ -247,7 +250,10 @@ export async function render(root) {
               draw();
             } }, 'Save'),
             h('button', { class: 'btn', onclick: async () => {
-              try { toast(`Authenticated as ${await testToken(apiBase.value.trim(), token.value || await loadSecret(ghSecret(a.id)))}`); }
+              try {
+                await ensureHostPermission(apiBase.value.trim());
+                toast(`Authenticated as ${await testToken(apiBase.value.trim(), token.value || await loadSecret(ghSecret(a.id)))}`);
+              }
               catch (e) { toast(e.message, 'err'); }
             } }, 'Test token'),
             existing ? h('button', { class: 'btn danger', onclick: async () => {
@@ -301,6 +307,8 @@ export async function render(root) {
           h('button', { class: 'btn', onclick: async () => {
             const n = await need(); if (!n) return;
             try {
+              const siteUrl = /^https?:\/\//i.test(n.c.site) ? n.c.site : `https://${n.c.site}`;
+              await ensureHostPermission(siteUrl);
               toast('Loading boards…');
               avail = await listBoards(n.c, n.t);
               drawBoards();
@@ -309,7 +317,11 @@ export async function render(root) {
           } }, 'Load boards'),
           h('button', { class: 'btn', onclick: async () => {
             const n = await need(); if (!n) return;
-            try { toast(`Connected as ${await testJira(n.c, n.t)}`); } catch (e) { toast(e.message, 'err'); }
+            try {
+              const siteUrl = /^https?:\/\//i.test(n.c.site) ? n.c.site : `https://${n.c.site}`;
+              await ensureHostPermission(siteUrl);
+              toast(`Connected as ${await testJira(n.c, n.t)}`);
+            } catch (e) { toast(e.message, 'err'); }
           } }, 'Test connection'),
           h('span', { class: 'grow' }),
           saved ? h('button', { class: 'btn danger', onclick: async () => {

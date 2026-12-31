@@ -127,3 +127,18 @@ export async function importAll(obj, passphrase = '') {
     if (!k.startsWith('secret:') && !k.startsWith('cache:')) await set(k, v);
   }
 }
+
+export async function ensureHostPermission(url) {
+  if (!chrome?.permissions?.contains || !chrome?.permissions?.request) return true;
+  let pattern;
+  try {
+    const u = new URL(url);
+    pattern = `${u.protocol}//${u.hostname}/*`;
+  } catch {
+    return true;
+  }
+  if (await chrome.permissions.contains({ origins: [pattern] })) return true;
+  const granted = await chrome.permissions.request({ origins: [pattern] });
+  if (!granted) throw new Error(`Permission denied for ${pattern}`);
+  return true;
+}
