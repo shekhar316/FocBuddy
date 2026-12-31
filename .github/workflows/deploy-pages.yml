@@ -29,28 +29,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Stage static site artifact
+      - name: Stage web/ as site root
         run: |
           mkdir -p _site/focbuddy
-          cp -r web _site/web
+          cp -r web/* _site/
           cp -r docs _site/docs
           cp -r focbuddy/icons _site/focbuddy/icons
           cp README.md CONTRIBUTING.md _site/
           touch _site/.nojekyll
-          cat <<'EOF' > _site/index.html
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8" />
-            <meta http-equiv="refresh" content="0; url=web/index.html" />
-            <title>FocBuddy</title>
-            <script>location.replace('web/index.html');</script>
-          </head>
-          <body>
-            <p>Redirecting to <a href="web/index.html">FocBuddy Website</a>…</p>
-          </body>
-          </html>
-          EOF
+
+          # Rewrite ../ relative paths from web/ to root-relative paths for _site/
+          for f in _site/index.html _site/docs.html _site/privacy.html; do
+            sed -i.bak \
+              -e 's|\.\./focbuddy/icons/|focbuddy/icons/|g' \
+              -e 's|\.\./docs/|docs/|g' \
+              -e 's|\.\./README\.md|README.md|g' \
+              -e 's|\.\./CONTRIBUTING\.md|CONTRIBUTING.md|g' \
+              -e "s|return \`\.\./focbuddy/\${href}\`;|return \`focbuddy/\${href}\`;|g" \
+              -e "s|return \`\.\./\${href}\`;|return href;|g" \
+              "$f"
+            rm -f "${f}.bak"
+          done
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

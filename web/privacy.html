@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FocBuddy — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for FocBuddy browser extension and website." />
+  <link rel="icon" href="../focbuddy/icons/icon48.png" />
+  <style>
+    :root {
+      --bg: #f5f9fd;
+      --surface: #ffffff;
+      --ink: #0b1324;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.09);
+      --cyan: #0ea5e9;
+      --cyan-2: #06b6d4;
+      --cyan-soft: rgba(14, 165, 233, 0.1);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(960px 520px at 10% -6%, rgba(14, 165, 233, 0.18), transparent 62%),
+        radial-gradient(860px 500px at 94% 4%, rgba(6, 182, 212, 0.15), transparent 62%),
+        var(--bg);
+      line-height: 1.7;
+    }
+
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .brand-word { display: inline-flex; align-items: baseline; font-size: 20px; line-height: 1; }
+    .brand-foc {
+      font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", cursive;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-right: 1px;
+    }
+    .brand-buddy { font-weight: 800; letter-spacing: 0.06em; font-size: 15px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: #0369a1;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .policy-card {
+      margin: 38px 0 56px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 38px 42px;
+      box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.16);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0284c7;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3.6vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .updated {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      margin: 26px 0 8px;
+      font-size: 19px;
+      color: #0369a1;
+    }
+    p, li {
+      font-size: 15px;
+      color: #1e293b;
+    }
+    ul { padding-left: 20px; }
+    a { color: #0284c7; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .foot-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a { color: inherit; text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .policy-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="../focbuddy/icons/icon48.png" alt="FocBuddy" />
+        <span class="brand-word"><span class="brand-foc">Foc</span><span class="brand-buddy">BUDDY</span></span>
+        <span class="badge">Privacy</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Documentation</a>
+        <a href="https://github.com/shekharsaxena316/FocBuddy" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn" href="https://chromewebstore.google.com/search/FocBuddy" target="_blank" rel="noopener">Chrome Web Store</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="policy-card">
+      <div class="eyebrow">Legal &amp; Privacy</div>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 31, 2026</p>
+
+      <p>
+        This Privacy Policy explains how <strong>FocBuddy</strong> ("the Extension", "we", "our") handles information when you use the FocBuddy browser extension and its documentation website.
+        FocBuddy is designed as a <strong>local-first</strong> application: we do not operate backend servers, user accounts, analytics, or advertising trackers.
+      </p>
+
+      <h2>1. Information Stored Locally</h2>
+      <p>
+        All data you create or configure in FocBuddy—including tasks, calendar items, Markdown notes, scratchpads, shortcuts, API client collections and environments, AI chat conversations, settings, and API tokens—is stored locally on your device in <code>chrome.storage.local</code>.
+      </p>
+      <ul>
+        <li><strong>Encryption at Rest:</strong> Workspace records and secrets are encrypted locally using AES-GCM-256 with a non-extractable WebCrypto key stored in IndexedDB.</li>
+        <li><strong>No Cloud Sync by Us:</strong> We never collect, transmit, sell, or have access to your locally stored data.</li>
+      </ul>
+
+      <h2>2. Third-Party Services You Choose to Connect</h2>
+      <p>
+        FocBuddy only makes network requests when you explicitly configure or trigger an integration:
+      </p>
+      <ul>
+        <li><strong>GitHub &amp; Jira:</strong> Requests are sent directly from your browser over HTTPS to the GitHub or Atlassian endpoints you configure using your own access tokens.</li>
+        <li><strong>AI / LLM Providers:</strong> Prompts and optional note context are sent directly from your browser to the provider you select (such as OpenAI, Anthropic, Google Gemini, OpenRouter, or a local Ollama / LM Studio server on your machine or LAN).</li>
+        <li><strong>API Client:</strong> HTTP requests are sent only to the URLs you specify when clicking Send.</li>
+      </ul>
+      <p>
+        Your use of third-party APIs is governed by those respective providers' privacy policies and terms of service.
+      </p>
+
+      <h2>3. Browser Permissions</h2>
+      <p>FocBuddy requests only the browser permissions needed for its features:</p>
+      <ul>
+        <li><code>storage</code> &amp; <code>unlimitedStorage</code>: Persist your encrypted workspace locally.</li>
+        <li><code>tabs</code>, <code>favicon</code> &amp; <code>topSites</code>: Search open tabs, display site icons, and show frequently visited sites on Home.</li>
+        <li><code>sidePanel</code> &amp; <code>contextMenus</code> &amp; <code>scripting</code>: Provide the FocBuddy side panel and the right-click <em>FocBuddy AI</em> assistant on webpages you invoke it on.</li>
+        <li><code>clipboardWrite</code>: Copy formatted code blocks, tool outputs, and AI responses when you click Copy.</li>
+      </ul>
+
+      <h2>4. Backups &amp; Data Deletion</h2>
+      <p>
+        You may export a portable backup of your workspace at any time from Settings. Backups can be protected with a passphrase using PBKDF2-SHA256 and AES-GCM-256 encryption, and API secrets are excluded by default.
+        You can delete any individual item within the Extension, clear browser extension storage, or uninstall FocBuddy at any time to remove all locally stored data.
+      </p>
+
+      <h2>5. Analytics, Cookies &amp; Tracking</h2>
+      <p>
+        FocBuddy does not use Google Analytics, third-party telemetry SDKs, advertising cookies, or cross-site tracking in either the Extension or this website.
+      </p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        FocBuddy is a developer productivity tool not directed at children under 13, and we do not knowingly collect personal information from children.
+      </p>
+
+      <h2>7. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect new features or legal requirements. Any updates will be posted on this page with a revised "Last updated" date.
+      </p>
+
+      <h2>8. Contact</h2>
+      <p>
+        If you have questions about this Privacy Policy, please contact <strong>Shekhar Saxena</strong> at
+        <a href="mailto:shekharsaxena316@gmail.com">shekharsaxena316@gmail.com</a> or open an issue on
+        <a href="https://github.com/shekharsaxena316/FocBuddy/issues/new" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div><strong>FocBuddy v1.0.0</strong> — One Tab · Zero Chaos</div>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/shekharsaxena316/FocBuddy" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
