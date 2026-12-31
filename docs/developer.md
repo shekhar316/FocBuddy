@@ -28,7 +28,7 @@
 │   │   └── ui.js          # Icons, modals, renderMarkdown()
 │   └── views/             # Lazy-loaded views (dashboard, tasks, notes, tabs,
 │                          # shortcuts, jira, client, chat, tools, settings, tips)
-└── docs/                  # Documentation & slide presentation
+└── docs/                  # Documentation & screenshots
 ```
 
 ## Contributing & Verification
