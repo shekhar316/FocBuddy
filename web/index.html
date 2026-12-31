@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FocBuddy v1.0.0 — Your Entire Dev Day in One Encrypted Tab</title>
+  <meta name="description" content="Replace tab chaos with one fast, AES-GCM encrypted developer workspace: GitHub PRs, Jira sprints, tasks, Markdown notes, API client, AI chat, and offline dev tools." />
+  <link rel="icon" href="../focbuddy/icons/icon48.png" />
+  <style>
+    :root {
+      --bg: #f5f9fd;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --ink: #0b1324;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.09);
+      --cyan: #0ea5e9;
+      --cyan-2: #06b6d4;
+      --cyan-deep: #0369a1;
+      --cyan-soft: rgba(14, 165, 233, 0.1);
+      --shadow-lg: 0 30px 70px -24px rgba(15, 23, 42, 0.22);
+      --shadow-md: 0 16px 36px -18px rgba(15, 23, 42, 0.16);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 560px at 8% -6%, rgba(14, 165, 233, 0.22), transparent 62%),
+        radial-gradient(900px 540px at 95% 4%, rgba(6, 182, 212, 0.18), transparent 62%),
+        radial-gradient(760px 480px at 50% 42%, rgba(56, 189, 248, 0.08), transparent 68%),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .brand-word { display: inline-flex; align-items: baseline; font-size: 21px; line-height: 1; }
+    .brand-foc {
+      font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", cursive;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-right: 1px;
+    }
+    .brand-buddy { font-weight: 800; letter-spacing: 0.06em; font-size: 16px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: var(--cyan-deep);
+      border: 1px solid rgba(14, 165, 233, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -14px rgba(14, 165, 233, 0.45);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 12px 26px -12px rgba(14, 165, 233, 0.55);
+    }
+    .btn-sm { padding: 8px 15px; font-size: 13px; border-radius: 10px; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 42px;
+      text-align: center;
+    }
+    .pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan-deep);
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px -12px rgba(14, 165, 233, 0.4);
+    }
+    .hero h1 {
+      margin: 0 auto 16px;
+      max-width: 860px;
+      font-size: clamp(38px, 5.4vw, 62px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.sub {
+      margin: 0 auto 28px;
+      max-width: 700px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .trust-row span::before {
+      content: "✓ ";
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    /* Interactive Screenshot Slider */
+    .tour-sec { padding: 36px 0 64px; }
+    .slider-shell {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .slider-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .stab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stab:hover { border-color: var(--cyan); color: var(--ink); }
+    .stab.active {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -10px rgba(14, 165, 233, 0.7);
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 26px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .stage-img-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+      background: #f8fafc;
+    }
+    .stage-img-wrap img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top left;
+      transition: opacity 0.22s ease;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .stage-copy { padding: 8px 10px; }
+    .stage-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+      margin-bottom: 6px;
+    }
+    .stage-copy h3 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .stage-copy p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .stage-bullets {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+    .stage-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #1e293b;
+      font-weight: 500;
+    }
+    .stage-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+    }
+
+    .slider-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding: 0 4px;
+    }
+    .slider-dots { display: flex; gap: 7px; align-items: center; }
+    .sdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(15, 23, 42, 0.18);
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .sdot.active { width: 22px; background: linear-gradient(135deg, var(--cyan), var(--cyan-2)); }
+
+    /* Bento Features */
+    .sec { padding: 64px 0; }
+    .sec-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 38px;
+    }
+    .sec-head .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0284c7;
+    }
+    .sec-head h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 17px; }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .bcard {
+      grid-column: span 2;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .bcard.wide { grid-column: span 3; }
+    .bcard.accent {
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.11), rgba(255, 255, 255, 0.92));
+      border-color: rgba(14, 165, 233, 0.25);
+    }
+    .bicon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--cyan-soft);
+      color: var(--cyan-deep);
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .bcard h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.01em; }
+    .bcard p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .bcard a.more {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+    }
+    .bcard a.more:hover { text-decoration: underline; }
+
+    /* Security Band */
+    .sec-band {
+      background: linear-gradient(135deg, #0b1324, #0f2942);
+      color: #f8fafc;
+      border-radius: 28px;
+      padding: 48px 44px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .sec-band .eyebrow { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .sec-band h2 { margin: 8px 0 12px; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; }
+    .sec-band p { margin: 0 0 20px; color: #cbd5e1; font-size: 15.5px; }
+    .sec-pillars {
+      display: grid;
+      gap: 14px;
+    }
+    .pillar {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .pillar strong { display: block; font-size: 15px; color: #fff; margin-bottom: 4px; }
+    .pillar span { font-size: 13.5px; color: #cbd5e1; }
+
+    /* Bottom CTA */
+    .cta-box {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 48px 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .cta-box h2 { margin: 0 0 10px; font-size: clamp(26px, 3.2vw, 36px); }
+    .cta-box p { margin: 0 auto 24px; max-width: 560px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a { color: inherit; text-decoration: none; font-weight: 600; }
+    .foot-links a:hover { color: var(--ink); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 36, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 24px;
+      z-index: 60;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img {
+      max-width: min(1140px, 95vw);
+      max-height: 90vh;
+      border-radius: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Developer & Open Source */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .dev-card, .oss-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .dev-profile {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .dev-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 20px;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid rgba(14, 165, 233, 0.35);
+      box-shadow: 0 12px 28px -12px rgba(14, 165, 233, 0.45);
+      flex-shrink: 0;
+    }
+    .dev-role {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+      margin-bottom: 4px;
+    }
+    .dev-profile h3 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.015em; }
+    .dev-profile p { margin: 0; font-size: 14px; color: var(--muted); }
+    .dev-links, .oss-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .oss-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.015em; }
+    .oss-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .stage, .sec-band, .dev-grid { grid-template-columns: 1fr; }
+      .bcard, .bcard.wide { grid-column: span 6; }
+      .sec-band { padding: 30px 24px; }
+      .dev-profile { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#">
+        <img src="../focbuddy/icons/icon48.png" alt="FocBuddy" />
+        <span class="brand-word"><span class="brand-foc">Foc</span><span class="brand-buddy">BUDDY</span></span>
+        <span class="badge">v1.0.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tour">Product Tour</a>
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#developer">Developer</a>
+        <a href="docs.html">Documentation</a>
+        <a href="https://github.com/shekharsaxena316/FocBuddy" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/search/FocBuddy" target="_blank" rel="noopener">Add to Browser</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill-top">Built for Chrome, Edge &amp; Brave · 100% Local-First</div>
+      <h1>Your Entire Dev Day, <span class="grad-text">In One Encrypted Tab.</span></h1>
+      <p class="sub">
+        Stop juggling 25 pinned tabs, sticky notes, a heavy API client, and untrusted web decoders.
+        FocBuddy turns every new tab into your private command center for GitHub PRs, Jira sprints, tasks, Markdown notes, API testing, and AI.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/search/FocBuddy" target="_blank" rel="noopener">Install from Chrome Web Store</a>
+        <a class="btn" href="docs.html">Read Documentation</a>
+        <a class="btn" href="https://github.com/shekharsaxena316/FocBuddy" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <div class="trust-row">
+        <span>AES-GCM-256 Encrypted Storage</span>
+        <span>OpenAI, Claude, Gemini &amp; Local Ollama</span>
+        <span>Zero Analytics or Cloud Lock-In</span>
+      </div>
+    </section>
+
+    <!-- Interactive Screenshot Slider -->
+    <section class="tour-sec" id="tour">
+      <div class="slider-shell">
+        <div class="slider-tabs" id="slider-tabs"></div>
+        <div class="stage">
+          <div class="stage-img-wrap" id="stage-zoom" title="Click to zoom">
+            <img id="stage-img" src="../docs/screenshots/home.png" alt="FocBuddy Screenshot" />
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <div class="stage-copy">
+            <div class="stage-kicker" id="stage-kicker"></div>
+            <h3 id="stage-title"></h3>
+            <p id="stage-desc"></p>
+            <ul class="stage-bullets" id="stage-bullets"></ul>
+            <a class="btn btn-sm" id="stage-doc" href="docs.html">Read the guide →</a>
+          </div>
+        </div>
+        <div class="slider-foot">
+          <div class="slider-dots" id="slider-dots"></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="slider-count" style="font-size:13px;font-weight:600;color:var(--muted);">1 / 8</span>
+            <button class="btn btn-sm" id="s-prev" type="button">← Prev</button>
+            <button class="btn btn-primary btn-sm" id="s-next" type="button">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer-Centric Bento Features -->
+    <section class="sec" id="features">
+      <div class="sec-head">
+        <div class="eyebrow">Why Developers Switch to FocBuddy</div>
+        <h2>Less Context Switching. More Flow.</h2>
+        <p>Every tool you reach for between commits—unified, keyboard-driven, and encrypted before it touches disk.</p>
+      </div>
+      <div class="bento">
+        <div class="bcard wide accent">
+          <div>
+            <div class="bicon">PR</div>
+            <h3>Know What's Blocking Your Team in 2 Seconds</h3>
+            <p>See open pull requests, review requests across multiple GitHub accounts, and your active Jira sprint board the moment you open a tab—plus your daily shortcuts and frequently visited sites with one-click pinning.</p>
+          </div>
+          <a class="more" href="docs.html#docs/github-jira.md">Explore GitHub &amp; Jira setup →</a>
+        </div>
+
+        <div class="bcard wide">
+          <div>
+            <div class="bicon">AI</div>
+            <h3>AI That Streams Fast—in the Cloud or 100% Offline</h3>
+            <p>Connect OpenAI, Anthropic Claude, Google Gemini, or run completely private local models via Ollama and LM Studio. Toggle <code>Notes: on</code> to ground answers in your own notes, or right-click any webpage text for <strong>FocBuddy AI</strong>.</p>
+          </div>
+          <a class="more" href="docs.html#docs/local-llm.md">Run local LLMs with Ollama &amp; LM Studio →</a>
+        </div>
+
+        <div class="bcard">
+          <div>
+            <div class="bicon">⌘K</div>
+            <h3>Find Any Tab or Note Instantly</h3>
+            <p>Press <code>Ctrl/⌘+K</code> to fuzzy-search every open browser tab alongside your Markdown note titles and bodies. Jump straight to what you need without hunting.</p>
+          </div>
+          <a class="more" href="docs.html#docs/tasks-and-notes.md">See Tasks &amp; Notes workflow →</a>
+        </div>
+
+        <div class="bcard">
+          <div>
+            <div class="bicon">{}</div>
+            <h3>Test APIs Without Leaving Chrome</h3>
+            <p>Import Postman v2.0/v2.1 or HTTPie collections in one click. Switch Dev/Staging/Prod environments with <code>{{VAR}}</code> substitution and export any call as <code>cURL</code>.</p>
+          </div>
+          <a class="more" href="docs.html#../README.md">View API Client capabilities →</a>
+        </div>
+
+        <div class="bcard">
+          <div>
+            <div class="bicon">JWT</div>
+            <h3>Stop Pasting Secrets Into Random Sites</h3>
+            <p>Decode JWTs, Kubernetes secrets, and Base64, diff JSON payloads, test regexes, and compute SHA hashes 100% offline inside your extension.</p>
+          </div>
+          <a class="more" href="docs.html#docs/installation.md">Get started in 60 seconds →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Band -->
+    <section class="sec" id="security">
+      <div class="sec-band">
+        <div>
+          <div class="eyebrow">Privacy &amp; Security Architecture</div>
+          <h2>Zero Servers. Zero Telemetry. Encrypted at Rest.</h2>
+          <p>Your API tokens, Jira credentials, notes, and AI prompts never touch a FocBuddy server—because there isn't one.</p>
+          <a class="btn" href="docs.html#docs/security.md" style="background:#fff;color:#0b1324;border:none;">Read Security Whitepaper →</a>
+        </div>
+        <div class="sec-pillars">
+          <div class="pillar">
+            <strong>AES-GCM-256 Storage Encryption</strong>
+            <span>Every record in <code>chrome.storage.local</code> is encrypted with a non-extractable WebCrypto key stored in IndexedDB.</span>
+          </div>
+          <div class="pillar">
+            <strong>Passphrase-Protected Backups</strong>
+            <span>Export portable workspace backups encrypted with PBKDF2-SHA256 (150,000 iterations) + AES-GCM-256.</span>
+          </div>
+          <div class="pillar">
+            <strong>Strict HTTPS + Local LLM Exception</strong>
+            <span>Remote APIs strictly require <code>https://</code>, while plain <code>http://</code> is permitted only for localhost and private LAN IPs.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer & Open Source -->
+    <section class="sec" id="developer" style="padding-top:16px;">
+      <div class="sec-head">
+        <div class="eyebrow">Developer &amp; Open Source</div>
+        <h2>Built by a Developer, Open to Contributions</h2>
+        <p>Have a feature idea, found a bug, or want to add a new integration? Fork the repo, open an issue, or raise a PR.</p>
+      </div>
+      <div class="dev-grid">
+        <div class="dev-card">
+          <div class="dev-profile">
+            <img class="dev-avatar" src="assets/shekhar.png" alt="Shekhar Saxena" />
+            <div>
+              <div class="dev-role">Creator &amp; Maintainer</div>
+              <h3>Shekhar Saxena</h3>
+              <p>Software Engineer building fast, privacy-first developer tools.</p>
+            </div>
+          </div>
+          <p style="margin:0;font-size:14.5px;color:var(--muted);">
+            Connect on LinkedIn or reach out directly by email for feedback, enterprise ideas, or collaboration.
+          </p>
+          <div class="dev-links">
+            <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/shekharsaxena316/" target="_blank" rel="noopener">LinkedIn Profile</a>
+            <a class="btn btn-sm" href="mailto:shekharsaxena316@gmail.com">shekharsaxena316@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="oss-card">
+          <div class="dev-role">Contribute on GitHub</div>
+          <h3>Fork, Report Issues &amp; Raise PRs</h3>
+          <p>
+            FocBuddy is built with plain ES modules and zero build steps—clone it, load unpacked in Chrome/Edge/Brave, and start hacking in under a minute.
+          </p>
+          <div class="oss-actions">
+            <a class="btn btn-primary btn-sm" href="https://github.com/shekharsaxena316/FocBuddy/issues/new" target="_blank" rel="noopener">Open Issue</a>
+            <a class="btn btn-sm" href="https://github.com/shekharsaxena316/FocBuddy/pulls" target="_blank" rel="noopener">Raise PR</a>
+            <a class="btn btn-sm" href="https://github.com/shekharsaxena316/FocBuddy/fork" target="_blank" rel="noopener">Fork Repo</a>
+            <a class="btn btn-sm" href="docs.html#../CONTRIBUTING.md">Contributing Guide →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="sec" style="padding-top:16px;">
+      <div class="cta-box">
+        <h2>Ready to Replace Tab Chaos With Focus?</h2>
+        <p>Install FocBuddy v1.0.0 in seconds on Chrome, Edge, or Brave—free, private, and built for developers.</p>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/search/FocBuddy" target="_blank" rel="noopener">Get FocBuddy on Chrome Web Store</a>
+          <a class="btn" href="docs.html">Browse Documentation</a>
+          <a class="btn" href="docs.html#../CONTRIBUTING.md">Contributing Guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div><strong>FocBuddy v1.0.0</strong> — Built by <a href="https://www.linkedin.com/in/shekharsaxena316/" target="_blank" rel="noopener" style="color:inherit;">Shekhar Saxena</a></div>
+      <div class="foot-links">
+        <a href="docs.html">Documentation</a>
+        <a href="docs.html#../CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/shekharsaxena316/FocBuddy" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://chromewebstore.google.com/search/FocBuddy" target="_blank" rel="noopener">Chrome Web Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="Full-size screenshot" />
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        tab: 'Home',
+        kicker: '01 · Morning Command Center',
+        title: 'Start Every Day With Clarity',
+        desc: 'Your GitHub PRs, Jira sprint, due tasks, scratchpad, and top sites load in one calm dashboard—customizable widget by widget.',
+        bullets: [
+          'Multi-account GitHub PRs, review requests & watched repos',
+          'Frequently visited sites with one-click + bookmark pinning',
+          'Toggle any Home widget on/off in Settings → Home features',
+        ],
+        img: '../docs/screenshots/home.png',
+        doc: 'docs.html#docs/github-jira.md',
+      },
+      {
+        tab: 'Tasks & Calendar',
+        kicker: '02 · Tasks & Calendar',
+        title: 'Plan Your Sprint Day Without Heavy Tools',
+        desc: 'Switch effortlessly between Today, a full Calendar month grid, Overdue, Upcoming, and Done.',
+        bullets: [
+          'Prefix any task with ! to flag it high priority instantly',
+          'One-click "Move to today" clears yesterday’s spillover',
+          'Double-click any task to edit due dates or details',
+        ],
+        img: '../docs/screenshots/tasks.png',
+        doc: 'docs.html#docs/tasks-and-notes.md',
+      },
+      {
+        tab: 'Notes & ⌘K',
+        kicker: '03 · Markdown Notes & Search',
+        title: 'Write Once, Find It in Milliseconds',
+        desc: 'Notes open in clean Markdown Preview with one-click code copy—and Ctrl/⌘+K searches both open tabs and note bodies.',
+        bullets: [
+          'Readable Markdown Preview by default with Edit/Delete in the header',
+          'One-click Copy button on every fenced code block',
+          'Ground AI Chat answers in your notes with Notes: on',
+        ],
+        img: '../docs/screenshots/notes.png',
+        doc: 'docs.html#docs/tasks-and-notes.md',
+      },
+      {
+        tab: 'AI Chat',
+        kicker: '04 · Streaming AI Workspace',
+        title: 'Cloud or Local AI—Right Where You Work',
+        desc: 'Stream responses from OpenAI, Claude, Gemini, Ollama, or LM Studio with multi-conversation history and slash prompts.',
+        bullets: [
+          'Live SSE token streaming with zero middleman servers',
+          'Built-in /explain, /review, /sql, and /regex slash templates',
+          'Right-click any webpage text for the FocBuddy AI overlay',
+        ],
+        img: '../docs/screenshots/chat.png',
+        doc: 'docs.html#docs/llm-setup.md',
+      },
+      {
+        tab: 'API Client',
+        kicker: '05 · Built-In API Client',
+        title: 'Import Postman & HTTPie Collections in Seconds',
+        desc: 'Test REST endpoints, swap Dev/Staging/Prod environments, inspect responses, and copy any request as cURL.',
+        bullets: [
+          'Supports Postman v2.0/v2.1 and HTTPie JSON collections',
+          'Environment variables with {{VAR}} substitution',
+          'Full request history for instant replay',
+        ],
+        img: '../docs/screenshots/api-client.png',
+        doc: 'docs.html#../README.md',
+      },
+      {
+        tab: 'Dev Tools',
+        kicker: '06 · 100% Offline Utilities',
+        title: 'Keep Sensitive Tokens Off Random Websites',
+        desc: 'Format and diff JSON, decode JWTs and Kubernetes secrets, test regexes, and hash payloads completely offline.',
+        bullets: [
+          'JSON formatter/minifier & side-by-side JSON diff',
+          'JWT inspector, Base64, K8s Secret decoder & SHA-1/256/512',
+          'Epoch/ISO timestamp converter & live regex tester',
+        ],
+        img: '../docs/screenshots/dev-tools.png',
+        doc: 'docs.html#../README.md',
+      },
+      {
+        tab: 'Tips & Hacks',
+        kicker: '07 · Built-In Cheat Sheets',
+        title: 'Keyboard Shortcuts & CLI Hacks on Tap',
+        desc: 'Master FocBuddy shortcuts alongside kubectl, Docker, and Git one-liners without leaving your workspace.',
+        bullets: [
+          'Alt+1…9 view switching and Ctrl/⌘+K global palette',
+          'Side-panel mode (Ctrl/⌘+Shift+Y) for side-by-side browsing',
+          'Curated daily developer productivity workflows',
+        ],
+        img: '../docs/screenshots/tips.png',
+        doc: 'docs.html#docs/installation.md',
+      },
+      {
+        tab: 'Settings',
+        kicker: '08 · Control & Backups',
+        title: 'Tailor Every Widget, Model, and Backup',
+        desc: 'Pick your theme and Aurora palette, fetch LLM models with one click, toggle Home features, and export encrypted backups.',
+        bullets: [
+          'Default LLM provider selector + live Fetch models dropdown',
+          'PBKDF2-SHA256 passphrase-encrypted workspace export/import',
+          'Per-widget Home features toggles',
+        ],
+        img: '../docs/screenshots/settings.png',
+        doc: 'docs.html#docs/security.md',
+      },
+    ];
+
+    const tabsEl = document.getElementById('slider-tabs');
+    const dotsEl = document.getElementById('slider-dots');
+    const imgEl = document.getElementById('stage-img');
+    const kickerEl = document.getElementById('stage-kicker');
+    const titleEl = document.getElementById('stage-title');
+    const descEl = document.getElementById('stage-desc');
+    const bulletsEl = document.getElementById('stage-bullets');
+    const docEl = document.getElementById('stage-doc');
+    const countEl = document.getElementById('slider-count');
+
+    let cur = 0;
+
+    SLIDES.forEach((s, i) => {
+      const tb = document.createElement('button');
+      tb.type = 'button';
+      tb.className = 'stab' + (i === 0 ? ' active' : '');
+      tb.textContent = s.tab;
+      tb.addEventListener('click', () => showSlide(i));
+      tabsEl.appendChild(tb);
+
+      const dt = document.createElement('button');
+      dt.type = 'button';
+      dt.className = 'sdot' + (i === 0 ? ' active' : '');
+      dt.setAttribute('aria-label', s.tab);
+      dt.addEventListener('click', () => showSlide(i));
+      dotsEl.appendChild(dt);
+    });
+
+    function showSlide(n) {
+      cur = (n + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[cur];
+      imgEl.src = s.img;
+      imgEl.alt = s.title;
+      kickerEl.textContent = s.kicker;
+      titleEl.textContent = s.title;
+      descEl.textContent = s.desc;
+      bulletsEl.innerHTML = s.bullets.map((b) => `<li>${b}</li>`).join('');
+      docEl.href = s.doc;
+      countEl.textContent = `${cur + 1} / ${SLIDES.length}`;
+
+      Array.from(tabsEl.children).forEach((el, i) => el.classList.toggle('active', i === cur));
+      Array.from(dotsEl.children).forEach((el, i) => el.classList.toggle('active', i === cur));
+    }
+
+    document.getElementById('s-prev').addEventListener('click', () => showSlide(cur - 1));
+    document.getElementById('s-next').addEventListener('click', () => showSlide(cur + 1));
+
+    // Lightbox zoom
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.getElementById('stage-zoom').addEventListener('click', () => {
+      lbImg.src = SLIDES[cur].img;
+      lb.classList.add('open');
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lb.classList.remove('open');
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

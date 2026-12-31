@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FocBuddy v1.0.0 — Documentation</title>
+  <meta name="description" content="Complete guides for installing, configuring, and securing FocBuddy." />
+  <link rel="icon" href="../focbuddy/icons/icon48.png" />
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.1);
+      --cyan: #0ea5e9;
+      --cyan-2: #06b6d4;
+      --cyan-soft: rgba(14, 165, 233, 0.1);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(920px 460px at 10% -6%, rgba(14, 165, 233, 0.16), transparent 65%),
+        radial-gradient(820px 440px at 94% 4%, rgba(6, 182, 212, 0.14), transparent 65%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .brand-word { display: inline-flex; align-items: baseline; font-size: 20px; line-height: 1; }
+    .brand-foc {
+      font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", cursive;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-right: 1px;
+    }
+    .brand-buddy { font-weight: 800; letter-spacing: 0.06em; font-size: 15px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: #0369a1;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a.active, .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 26px;
+      padding: 28px 0 60px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.25);
+    }
+    .filter {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 13px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .filter:focus { border-color: var(--cyan); background: #fff; }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin: 12px 8px 6px;
+    }
+    .side-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+    .side-btn:hover { background: var(--cyan-soft); color: var(--text); }
+    .side-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      color: #fff;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 34px 40px;
+      box-shadow: 0 18px 44px -26px rgba(15, 23, 42, 0.2);
+      min-height: 620px;
+    }
+    .crumb {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+    .doc-body h1 { font-size: 32px; margin: 0 0 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; line-height: 1.2; }
+    .doc-body h2 { font-size: 22px; margin: 28px 0 10px; color: #0369a1; }
+    .doc-body h3 { font-size: 17px; margin: 22px 0 8px; }
+    .doc-body p, .doc-body li { font-size: 15px; color: #1e293b; }
+    .doc-body a { color: #0284c7; font-weight: 500; }
+    .doc-body img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin: 14px 0;
+      box-shadow: 0 10px 26px -16px rgba(15, 23, 42, 0.25);
+    }
+    .doc-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .pre-wrap {
+      position: relative;
+      margin: 14px 0;
+    }
+    .doc-body pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .doc-body pre code { background: transparent; color: inherit; padding: 0; }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .doc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+    .doc-body th, .doc-body td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .doc-body th { background: #f8fafc; font-weight: 700; }
+    .doc-body blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--cyan);
+      background: var(--cyan-soft);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .pager {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .doc-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="../focbuddy/icons/icon48.png" alt="FocBuddy" />
+        <span class="brand-word"><span class="brand-foc">Foc</span><span class="brand-buddy">BUDDY</span></span>
+        <span class="badge">Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html" class="active">Documentation</a>
+        <a href="https://github.com/shekharsaxena316/FocBuddy" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/search/FocBuddy" target="_blank" rel="noopener">Chrome Web Store</a>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="sidebar">
+      <input class="filter" id="filter" type="search" placeholder="Filter guides…" aria-label="Filter guides" />
+      <div id="side-list"></div>
+    </aside>
+
+    <article class="doc-card">
+      <div class="crumb" id="crumb">Documentation</div>
+      <div class="doc-body" id="doc-body">Loading guide…</div>
+      <div class="pager" id="pager"></div>
+    </article>
+  </main>
+
+  <script>
+    const GUIDES = [
+      { group: 'Getting Started', title: 'Installation & Web Store', path: '../docs/installation.md' },
+      { group: 'Getting Started', title: 'README Overview', path: '../README.md' },
+      { group: 'Integrations & AI', title: 'Configuring LLMs', path: '../docs/llm-setup.md' },
+      { group: 'Integrations & AI', title: 'LM Studio & Ollama', path: '../docs/local-llm.md' },
+      { group: 'Integrations & AI', title: 'GitHub & Jira Setup', path: '../docs/github-jira.md' },
+      { group: 'Daily Workflow', title: 'Tasks, Calendar & Notes', path: '../docs/tasks-and-notes.md' },
+      { group: 'Security & Internals', title: 'Security Architecture', path: '../docs/security.md' },
+      { group: 'Security & Internals', title: 'Developer Guide', path: '../docs/developer.md' },
+      { group: 'Security & Internals', title: 'Contributing Guide', path: '../CONTRIBUTING.md' },
+    ];
+
+    const sideList = document.getElementById('side-list');
+    const docBody = document.getElementById('doc-body');
+    const crumbEl = document.getElementById('crumb');
+    const pagerEl = document.getElementById('pager');
+    const filterEl = document.getElementById('filter');
+    let currentPath = '../docs/installation.md';
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function resolveAsset(baseDir, href) {
+      if (/^(https?:|mailto:|#)/i.test(href)) return href;
+      if (href.startsWith('/')) return href.slice(1);
+      if (href.startsWith('icons/')) return `../focbuddy/${href}`;
+      if (href.startsWith('focbuddy/icons/')) return `../${href}`;
+      return baseDir ? `${baseDir}/${href}` : href;
+    }
+
+    function renderInline(text, baseDir) {
+      let out = escapeHtml(text);
+      out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => `<img src="${resolveAsset(baseDir, src)}" alt="${alt}" />`);
+      out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        const resolved = resolveAsset(baseDir, href);
+        if (/\.md($|#)/i.test(href) && !/^https?:/i.test(href)) {
+          const clean = resolved.split('#')[0];
+          return `<a href="#${clean}" data-doc-link="${clean}">${label}</a>`;
+        }
+        const ext = /^https?:/i.test(resolved) ? ' target="_blank" rel="noopener"' : '';
+        return `<a href="${resolved}"${ext}>${label}</a>`;
+      });
+      out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return out;
+    }
+
+    function renderMarkdown(md, docPath) {
+      const baseDir = docPath.includes('/') ? docPath.slice(0, docPath.lastIndexOf('/')) : '';
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      const html = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+        if (line.trim().startsWith('```')) {
+          const code = [];
+          i++;
+          while (i < lines.length && !lines[i].trim().startsWith('```')) {
+            code.push(escapeHtml(lines[i]));
+            i++;
+          }
+          i++;
+          html.push(`<div class="pre-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>${code.join('\n')}</code></pre></div>`);
+          continue;
+        }
+        if (!line.trim()) { i++; continue; }
+        if (/^---+$/.test(line.trim())) { html.push('<hr />'); i++; continue; }
+
+        const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
+        if (hMatch) {
+          const lvl = hMatch[1].length;
+          html.push(`<h${lvl}>${renderInline(hMatch[2], baseDir)}</h${lvl}>`);
+          i++;
+          continue;
+        }
+        if (line.startsWith('>')) {
+          const bq = [];
+          while (i < lines.length && lines[i].startsWith('>')) {
+            bq.push(renderInline(lines[i].replace(/^>\s?/, ''), baseDir));
+            i++;
+          }
+          html.push(`<blockquote>${bq.join('<br/>')}</blockquote>`);
+          continue;
+        }
+        if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
+          const splitRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+          const headers = splitRow(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
+            rows.push(splitRow(lines[i]));
+            i++;
+          }
+          html.push(
+            `<table><thead><tr>${headers.map((h) => `<th>${renderInline(h, baseDir)}</th>`).join('')}</tr></thead>` +
+            `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${renderInline(c, baseDir)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+          );
+          continue;
+        }
+        if (/^\s*[-*]\s+/.test(line) || /^\s*\d+\.\s+/.test(line)) {
+          const ordered = /^\s*\d+\.\s+/.test(line);
+          const tag = ordered ? 'ol' : 'ul';
+          const items = [];
+          while (i < lines.length && (ordered ? /^\s*\d+\.\s+/.test(lines[i]) : /^\s*[-*]\s+/.test(lines[i]))) {
+            items.push(`<li>${renderInline(lines[i].replace(/^\s*(?:[-*]|\d+\.)\s+/, ''), baseDir)}</li>`);
+            i++;
+          }
+          html.push(`<${tag}>${items.join('')}</${tag}>`);
+          continue;
+        }
+        if (line.trim().startsWith('<')) {
+          const raw = [];
+          while (i < lines.length && lines[i].trim()) { raw.push(lines[i]); i++; }
+          html.push(raw.join('\n'));
+          continue;
+        }
+        const para = [];
+        while (i < lines.length && lines[i].trim() && !lines[i].startsWith('#') && !lines[i].trim().startsWith('```') && !/^\s*[-*]\s+/.test(lines[i])) {
+          para.push(renderInline(lines[i], baseDir));
+          i++;
+        }
+        html.push(`<p>${para.join(' ')}</p>`);
+      }
+      return html.join('\n');
+    }
+
+    function renderSidebar(q = '') {
+      const query = q.trim().toLowerCase();
+      const groups = {};
+      GUIDES.filter((g) => !query || g.title.toLowerCase().includes(query) || g.group.toLowerCase().includes(query))
+        .forEach((g) => {
+          (groups[g.group] ||= []).push(g);
+        });
+
+      sideList.innerHTML = Object.entries(groups).map(([grp, items]) => `
+        <div class="group-label">${grp}</div>
+        ${items.map((g) => `<button type="button" class="side-btn ${g.path === currentPath ? 'active' : ''}" data-doc="${g.path}">${g.title}</button>`).join('')}
+      `).join('');
+
+      sideList.querySelectorAll('.side-btn').forEach((btn) => {
+        btn.addEventListener('click', () => loadDoc(btn.dataset.doc));
+      });
+    }
+
+    async function loadDoc(path) {
+      currentPath = path;
+      location.hash = path;
+      renderSidebar(filterEl.value);
+      const guideIdx = GUIDES.findIndex((g) => g.path === path);
+      const guide = GUIDES[guideIdx];
+      crumbEl.textContent = guide ? `${guide.group} · ${guide.title}` : path;
+
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const md = await res.text();
+        docBody.innerHTML = renderMarkdown(md, path);
+
+        docBody.querySelectorAll('[data-doc-link]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            loadDoc(a.dataset.docLink);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+        docBody.querySelectorAll('.copy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.nextElementSibling.innerText;
+            navigator.clipboard?.writeText(code);
+            btn.textContent = 'Copied';
+            setTimeout(() => (btn.textContent = 'Copy'), 1200);
+          });
+        });
+
+        const prev = guideIdx > 0 ? GUIDES[guideIdx - 1] : null;
+        const next = guideIdx >= 0 && guideIdx < GUIDES.length - 1 ? GUIDES[guideIdx + 1] : null;
+        pagerEl.innerHTML = `
+          <div>${prev ? `<button class="btn" type="button" id="pg-prev">← ${prev.title}</button>` : ''}</div>
+          <div>${next ? `<button class="btn btn-primary" type="button" id="pg-next">${next.title} →</button>` : ''}</div>
+        `;
+        if (prev) document.getElementById('pg-prev').addEventListener('click', () => { loadDoc(prev.path); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        if (next) document.getElementById('pg-next').addEventListener('click', () => { loadDoc(next.path); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      } catch {
+        docBody.innerHTML = `<h2>Unable to load ${escapeHtml(path)}</h2><p>Serve this folder over HTTP (for example <code>python3 -m http.server 8080</code>) so the browser can load <code>docs/*.md</code>.</p>`;
+        pagerEl.innerHTML = '';
+      }
+    }
+
+    filterEl.addEventListener('input', () => renderSidebar(filterEl.value));
+    const initial = location.hash ? location.hash.slice(1) : '../docs/installation.md';
+    loadDoc(GUIDES.some((g) => g.path === initial) ? initial : '../docs/installation.md');
+  </script>
+</body>
+</html>
