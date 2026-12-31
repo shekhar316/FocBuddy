@@ -4,13 +4,13 @@ Thank you for your interest in contributing to **FocBuddy**! Whether you are fix
 
 ## Quick Links
 
-- **Repository:** [github.com/shekharsaxena316/FocBuddy](https://github.com/shekharsaxena316/FocBuddy)
-- **Open an Issue:** [Report a bug or request a feature](https://github.com/shekharsaxena316/FocBuddy/issues/new)
-- **Raise a Pull Request:** [View or submit PRs](https://github.com/shekharsaxena316/FocBuddy/pulls)
+- **Repository:** [github.com/shekhar316/FocBuddy](https://github.com/shekhar316/FocBuddy)
+- **Open an Issue:** [Report a bug or request a feature](https://github.com/shekhar316/FocBuddy/issues/new)
+- **Raise a Pull Request:** [View or submit PRs](https://github.com/shekhar316/FocBuddy/pulls)
 
 ## 1. Fork & Clone
 
-1. Click **Fork** on [github.com/shekharsaxena316/FocBuddy](https://github.com/shekharsaxena316/FocBuddy/fork) to create your own copy.
+1. Click **Fork** on [github.com/shekhar316/FocBuddy](https://github.com/shekhar316/FocBuddy/fork) to create your own copy.
 2. Clone your fork locally:
 
 ```bash
