@@ -5,11 +5,12 @@
 <h1 align="center">FocBuddy v1.0.0</h1>
 
 <p align="center">
-  <strong>One Tab · Zero Chaos</strong><br/>
-  Privacy-first, AES-GCM encrypted developer new-tab dashboard & AI workspace for Chrome, Edge, and Brave (Manifest V3).
+  <strong>Meet FocBuddy: Your Entire Dev Day In One Tab.</strong><br/>
+  Privacy-first, AES-GCM encrypted developer new-tab dashboard &amp; AI workspace for Chromium-based browsers (Chrome, Edge, Brave, Arc, Opera, Vivaldi — Manifest V3).
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/focbuddy/iekfhghcfaikigacfbohimhoidmmhdlf">Chrome Web Store</a> ·
   <a href="web/index.html">Website</a> ·
   <a href="web/docs.html">Documentation Portal</a> ·
   <a href="docs/installation.md">Installation</a> ·
